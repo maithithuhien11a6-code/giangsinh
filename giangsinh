@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎄 Giáng Sinh Cho Em Bé 🎄</title>
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(180deg,#0f172a,#020617);
+      color:#fff;
+      overflow:hidden;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+    }
+
+    .card{
+      max-width:520px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius:24px;
+      padding:28px 24px 32px;
+      box-shadow:0 20px 50px rgba(0,0,0,.4);
+      animation: fadeIn .8s ease;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:32px;
+    }
+
+    p{
+      font-size:16px;
+      line-height:1.7;
+      margin:10px 0;
+    }
+
+    button{
+      margin-top:18px;
+      padding:10px 22px;
+      border:none;
+      border-radius:999px;
+      background:#dc2626;
+      color:#fff;
+      font-size:15px;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#ef4444;
+    }
+
+    .from{
+      margin-top:18px;
+      font-style:italic;
+      opacity:.9;
+    }
+
+    /* Ảnh yêu thương */
+    #loveImg{
+      display:none;
+      margin-top:20px;
+      animation: fadeUp .8s ease;
+    }
+
+    #loveImg img{
+      max-width:100%;
+      border-radius:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+
+    /* Snow */
+    .snowflake{
+      position:fixed;
+      top:-10px;
+      color:#fff;
+      font-size:1em;
+      user-select:none;
+      pointer-events:none;
+      animation: fall linear infinite;
+      opacity:.8;
+    }
+
+    @keyframes fall{
+      to{transform: translateY(110vh)}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:scale(.9)}
+      to{opacity:1; transform:scale(1)}
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(20px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>🎄 Merry Christmas 🎄</h1>
+
+    <p>Gửi <strong>em bé</strong> của anh ❤️</p>
+
+    <p>
+      Giáng sinh năm nay, anh không có món quà gì thật to lớn,
+      chỉ có cả tấm lòng này gửi vào trang web nhỏ xíu này thôi.
+    </p>
+
+    <p>
+      Mong là mùa đông của em sẽ luôn ấm,
+      vì lúc nào cũng có anh ở đây 💖
+    </p>
+
+    <button onclick="showLove()">Nhấn để nhận quà 🎁</button>
+
+    <!-- Ảnh hiện ra sau khi bấm -->
+    <div id="loveImg">
+      <img src="/HinhAnh/tuine.jpg" alt="Ảnh yêu thương">
+      <p style="margin-top:10px;">Anh yêu em nhiều lắm ❤️</p>
+    </div>
+
+    <div class="from">— Anh yêu của em 💌</div>
+  </div>
+</div>
+
+<script>
+  // Tạo tuyết rơi
+  const snowCount = 40;
+  for(let i=0;i<snowCount;i++){
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.innerHTML = '❄';
+    snow.style.left = Math.random()*100 + 'vw';
+    snow.style.fontSize = (Math.random()*10+10) + 'px';
+    snow.style.animationDuration = (Math.random()*5+5) + 's';
+    snow.style.animationDelay = Math.random()*5 + 's';
+    document.body.appendChild(snow);
+  }
+
+  // Khi bấm nút
+  function showLove(){
+    alert('Anh thương em nhiều lắm ❤️\nGiáng sinh ấm áp nhé em bé!');
+    document.getElementById("loveImg").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
